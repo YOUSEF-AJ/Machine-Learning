@@ -33,7 +33,10 @@ def get_task_features(task_type):
     num_cols, cat_cols, target_col = [], [], None
     return num_cols, cat_cols, target_col
 
-
+def build_cat_branch(min_freq=0.01):
+    # Variables to use: cat_imputer, cat_encoder, cat_pipeline
+    cat_pipeline = Pipeline(steps=[])
+    return cat_pipeline
 # ==============================================================================
 # PART 2: OUTLIERS, FEATURE ENGINEERING & BRANCHES (شغلك أنت - الطالب 2)
 # ==============================================================================
@@ -54,13 +57,6 @@ def build_num_branch(impute_strategy="median", scale_strategy="standard"):
     # Variables to use: num_imputer, num_scaler, num_pipeline
     num_pipeline = Pipeline(steps=[])
     return num_pipeline
-
-
-def build_cat_branch(min_freq=0.01):
-    # Variables to use: cat_imputer, cat_encoder, cat_pipeline
-    cat_pipeline = Pipeline(steps=[])
-    return cat_pipeline
-
 
 # ==============================================================================
 # PART 3: FULL PIPELINE, GRID SEARCH & TRACING (شغل الطالب 3)
